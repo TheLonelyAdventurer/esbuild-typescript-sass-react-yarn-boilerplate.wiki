@@ -1,6 +1,6 @@
 JSON importers are a simple but effective alternative to writing a whole esbuild plugin just to fix an import issue.
 
-All you have to do is to place your .json file in the `importers/` folder, and it will be loaded under the namespace `simple-importer:name-of-plugin`.
+All you have to do is to place your .json file in the `importers/` folder, and it will be loaded under the [namespace](https://esbuild.github.io/plugins/#namespaces) `simple-importer:name-of-plugin`.
 
 ```json
 { "module": "bootstrap-icons"
