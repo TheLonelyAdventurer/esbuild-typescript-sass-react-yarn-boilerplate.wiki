@@ -1,0 +1,29 @@
+JSON importers are a simple but effective alternative to writing a whole esbuild plugin just to fix an import issue.
+
+All you have to do is to place your .json file in the `importers/` folder, and it will be loaded under the namespace `simple-importer:name-of-plugin`.
+
+```json
+{ "module": "bootstrap-icons"
+, "resolve_filter": "/bootstrap-icons\\.(?:woff|ttf|otf)/"
+, "load_filter": "/bootstrap-icons\\.(?:woff|ttf|otf)/"
+, "import_path": "bootstrap-icons/font/"
+, "zipfs_path": "~bootstrap-icons/font/fonts/bootstrap-icons"
+, "lookup":
+	[ ".woff2"
+	, ".woff"
+	, ".otf"
+	, ".ttf"
+	]
+, "loader": "dataurl"
+}
+```
+
+This is the example `bootstrap-icons` fonts importer I created. Without this, the chain would fail because SASS will require a tilde-prefixed module import which cannot be resolved in the build context.
+
+The filters work exactly like esbuild. This is useful for more complex plugin chains.
+
+The `lookup` field must be an array of extensions prefixed by the dot.
+
+The contents of the file specified in `zipfs_path` is loaded raw and then is passed to the specified `loader` like esbuild would normally do.
+
+You can see here the list of supported loader types: https://esbuild.github.io/content-types/
