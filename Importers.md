@@ -34,6 +34,8 @@ You can see here the list of supported loader types: https://esbuild.github.io/c
 
 Regular importers are just regular esbuild plugins you place in the `importers` directory.
 They will be automatically loaded by `simple-importer.js`.
+The name of the plugin will be `simple-importer` because this loader is only being used to fix import urls, so I'd recommend to edit the [namespace](https://esbuild.github.io/plugins/#namespaces) of your plugin.
+If you need your plugin to have a more complex behavior, I'd advice to write a regular plugin and load it in the plugin array inside `builder.js`.
 
 ```js
 export default function setup(build) {
@@ -46,4 +48,4 @@ export default function setup(build) {
 ```
 
 This is a dummy example of what the plugin should look like.
-The `build` parameter here is the context provided by esbuild in the setup phase.
+The `build` parameter here is the context provided by esbuild in the [setup phase](https://esbuild.github.io/plugins/#using-plugins).
